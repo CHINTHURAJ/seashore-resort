@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seashorebeachresort.in/sitemap.xml
