@@ -9,6 +9,8 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Used when the repo is built outside Lovable (Vercel). Lovable's own build ignores the preset
+// and headers and builds for its hosting.
 const nitro = {
   preset: "vercel",
   routeRules: {
@@ -19,7 +21,6 @@ const nitro = {
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
       },
     },
-    "/travel-guide": { redirect: { to: "/travel", statusCode: 307 } },
   },
 };
 

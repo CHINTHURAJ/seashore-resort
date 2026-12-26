@@ -6,7 +6,7 @@ import {
   animate,
   useReducedMotion,
   type PanInfo,
-} from "framer-motion";
+} from "motion/react";
 import { ArrowLeft, ArrowRight, MapPin, Check } from "lucide-react";
 import { toast } from "sonner";
 import { OCCUPANCY, type ResortPackage } from "@/lib/resort-data";

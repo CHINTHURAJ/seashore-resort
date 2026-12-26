@@ -1,9 +1,78 @@
 import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Search, X, Expand } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { GALLERY, GALLERY_FILTERS } from "@/lib/resort-data";
 import { useResortStore } from "@/lib/resort-store";
+
+/** Photos shown on the home page; the full set lives on /gallery. */
+const HOME_GALLERY_IDS = ["g5", "g7", "g3", "g1", "g25"];
+
+export function GalleryPreview() {
+  const [open, setOpen] = useState<number | null>(null);
+  const items = useMemo(
+    () => HOME_GALLERY_IDS.flatMap((id) => GALLERY.filter((g) => g.id === id)),
+    [],
+  );
+  return (
+    <section
+      id="gallery"
+      aria-labelledby="gallery-h"
+      className="scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14"
+    >
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-lagoon-deep">
+              Property gallery <span aria-hidden className="h-px w-12 bg-amber" />
+            </p>
+            <h2
+              id="gallery-h"
+              className="mt-3 font-display display-tight text-[clamp(2rem,5vw,3.5rem)]"
+            >
+              Every angle,{" "}
+              <span className="font-script text-[1.15em] tracking-normal text-lagoon-deep normal-case">
+                once.
+              </span>
+            </h2>
+          </div>
+          <Link
+            to="/gallery"
+            className="glass lift inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold"
+          >
+            View all {GALLERY.length} photos <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:grid-rows-2">
+          {items.map((g, i) => (
+            <li key={g.id} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
+              <button
+                onClick={() => setOpen(i)}
+                aria-label={`Open photo: ${g.title}`}
+                className="group relative block size-full overflow-hidden rounded-3xl"
+              >
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  className={`w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-105 ${i === 0 ? "aspect-[4/3] lg:aspect-auto lg:h-full" : "aspect-[4/3]"}`}
+                />
+                <span className="glass-dark absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-xl px-3 py-2 text-left text-alabaster">
+                  <span className="block text-sm leading-tight font-semibold">{g.title}</span>
+                  <span className="block text-[10px] tracking-[0.2em] text-alabaster/75 uppercase">
+                    {g.filter}
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Lightbox items={items} index={open} setIndex={setOpen} />
+    </section>
+  );
+}
 
 export function Gallery() {
   const { galleryFilter, gallerySearch, searchOpen } = useResortStore();
@@ -26,11 +95,7 @@ export function Gallery() {
     f === "All" ? GALLERY.length : GALLERY.filter((g) => g.filter === f).length;
 
   return (
-    <section
-      id="gallery"
-      aria-labelledby="gallery-h"
-      className="mx-auto max-w-[1400px] scroll-mt-4 px-4 pt-16 sm:px-6"
-    >
+    <section id="gallery" aria-labelledby="gallery-h" className="scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow text-lagoon-deep">PROPERTY GALLERY</p>
@@ -54,7 +119,7 @@ export function Gallery() {
             value={gallerySearch}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search photos…"
-            className="w-full rounded-full border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm outline-hidden focus:ring-2 focus:ring-lagoon"
+            className="w-full glass rounded-full py-3 pr-4 pl-10 text-sm outline-hidden focus:ring-2 focus:ring-lagoon"
           />
         </label>
       </div>
@@ -69,7 +134,7 @@ export function Gallery() {
             role="tab"
             aria-selected={galleryFilter === f}
             onClick={() => setFilter(f)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${galleryFilter === f ? "bg-obsidian text-white" : "bg-white text-slate-700 hover:bg-slate-100"}`}
+            className={`shrink-0 min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${galleryFilter === f ? "bg-obsidian text-white" : "glass text-foreground hover:bg-card"}`}
           >
             {f} ({counts(f)})
           </button>

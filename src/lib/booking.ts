@@ -1,4 +1,4 @@
-import type { Json } from "@/integrations/supabase/types";
+type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export interface InquiryRow {
   guest_name: string;

@@ -81,7 +81,7 @@ export function Amenities() {
         {AMENITIES.map(({ id, icon: I, t, d }) => (
           <article
             key={id}
-            className={`rounded-2xl bg-white p-6 shadow-sm transition-all duration-500 ${highlight === id ? "ring-2 ring-lagoon -translate-y-1 shadow-xl" : ""}`}
+            className={`glass rounded-3xl p-6 transition-all duration-500 ${highlight === id ? "ring-2 ring-lagoon -translate-y-1 shadow-xl" : ""}`}
           >
             <span className="grid size-12 place-items-center rounded-full bg-lagoon/20 text-lagoon-deep">
               <I className="size-6" aria-hidden />
@@ -91,7 +91,7 @@ export function Amenities() {
           </article>
         ))}
       </div>
-      <div className="mt-4 grid overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-[1fr_2fr]">
+      <div className="glass mt-4 grid overflow-hidden rounded-3xl lg:grid-cols-[1fr_2fr]">
         <div className="flex flex-col justify-between gap-6 p-6 sm:p-8">
           <div>
             <p className="text-[11px] font-bold tracking-[0.22em] text-slate-400">FIND US</p>
@@ -126,8 +126,8 @@ export function Amenities() {
 export function Footer() {
   const setDrawer = useResortStore((s) => s.setDrawer);
   return (
-    <footer id="contact" className="p-2 pt-16 sm:p-4 sm:pt-16">
-      <div className="rounded-3xl border border-border bg-alabaster px-6 py-12 text-foreground shadow-sm sm:px-10">
+    <footer id="contact" className="ocean-bg p-2 pt-16 sm:p-4 sm:pt-16">
+      <div className="glass rounded-3xl px-6 py-12 text-foreground sm:px-10">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <Link to="/" aria-label="Seashore home">
@@ -139,7 +139,7 @@ export function Footer() {
                 {["dining", "reviews", "instagram", "privacy", "terms", "travel-agents"].map(
                   (p) => (
                     <a key={p} href={`/${p}`} className="capitalize underline">
-                      {p}
+                      {p.replace("-", " ")}
                     </a>
                   ),
                 )}

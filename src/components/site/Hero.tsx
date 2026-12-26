@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowDown,
@@ -90,7 +90,9 @@ export function Hero({ active }: { active: ResortPackage }) {
             <MapPin className="size-4" />
             AGATTI, LAKSHADWEEP
           </p>
-          <span className="text-[10px] tracking-wider text-white/70">3 DELUXE ROOMS</span>
+          <span className="glass-dark rounded-full px-3 py-1.5 text-[10px] tracking-wider text-white">
+            RATED 5.0 ON GOOGLE · 3 DELUXE ROOMS
+          </span>
         </div>
         <div className="grid gap-8 px-6 pt-14 pb-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:pt-20 lg:pb-20">
           <motion.div
@@ -119,12 +121,12 @@ export function Hero({ active }: { active: ResortPackage }) {
               </Link>
               <Link
                 to="/stays"
-                className="rounded-full border border-white/40 px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="glass-dark rounded-full px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
               >
                 Explore Stays
               </Link>
             </div>
-            <p className="mt-5 inline-block rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm text-white">
+            <p className="glass-dark mt-5 inline-block rounded-full px-4 py-2 text-sm text-white">
               കടലിനോട് ചേർന്ന്, സമ്മർദ്ദങ്ങളിൽ നിന്നകലെ
             </p>
             <p className="mt-3 text-sm text-white/80">C-Form Approved · Permit Fee Separate</p>
@@ -163,15 +165,15 @@ export function Hero({ active }: { active: ResortPackage }) {
             </div>
           </div>
           <button
-            onClick={() => scrollToId("reels")}
+            onClick={() => scrollToId("explore")}
             className="flex items-center gap-3 text-xs font-semibold tracking-wider text-white"
           >
-            EXPLORE REAL REELS
+            EXPLORE THE ISLAND
             <ArrowDown className="size-5" />
           </button>
           <Link
             to="/gallery"
-            className="flex max-w-full items-center gap-3 rounded-xl bg-white p-3 pr-4 text-sm font-semibold text-foreground shadow-xl"
+            className="glass flex max-w-full items-center gap-3 rounded-2xl p-3 pr-4 text-sm font-semibold text-foreground"
           >
             <img
               src={IMG.acBedroom}

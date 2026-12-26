@@ -25,6 +25,7 @@ import { Route as StaysRouteImport } from './routes/stays'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TravelRouteImport } from './routes/travel'
 import { Route as TravelAgentsRouteImport } from './routes/travel-agents'
+import { Route as TravelGuideRouteImport } from './routes/travel-guide'
 import { Route as StaysBeachfrontAcCottageRouteImport } from './routes/stays.beachfront-ac-cottage'
 
 const IndexRoute = IndexRouteImport.update({
@@ -107,6 +108,11 @@ const TravelAgentsRoute = TravelAgentsRouteImport.update({
   path: '/travel-agents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TravelGuideRoute = TravelGuideRouteImport.update({
+  id: '/travel-guide',
+  path: '/travel-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaysBeachfrontAcCottageRoute =
   StaysBeachfrontAcCottageRouteImport.update({
     id: '/beachfront-ac-cottage',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/travel': typeof TravelRoute
   '/travel-agents': typeof TravelAgentsRoute
+  '/travel-guide': typeof TravelGuideRoute
   '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRoutesByTo {
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/travel': typeof TravelRoute
   '/travel-agents': typeof TravelAgentsRoute
+  '/travel-guide': typeof TravelGuideRoute
   '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRoutesById {
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/travel': typeof TravelRoute
   '/travel-agents': typeof TravelAgentsRoute
+  '/travel-guide': typeof TravelGuideRoute
   '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRouteTypes {
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/travel'
     | '/travel-agents'
+    | '/travel-guide'
     | '/stays/beachfront-ac-cottage'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/travel'
     | '/travel-agents'
+    | '/travel-guide'
     | '/stays/beachfront-ac-cottage'
   id:
     | '__root__'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/travel'
     | '/travel-agents'
+    | '/travel-guide'
     | '/stays/beachfront-ac-cottage'
   fileRoutesById: FileRoutesById
 }
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TravelRoute: typeof TravelRoute
   TravelAgentsRoute: typeof TravelAgentsRoute
+  TravelGuideRoute: typeof TravelGuideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel-guide': {
+      id: '/travel-guide'
+      path: '/travel-guide'
+      fullPath: '/travel-guide'
+      preLoaderRoute: typeof TravelGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stays/beachfront-ac-cottage': {
       id: '/stays/beachfront-ac-cottage'
       path: '/beachfront-ac-cottage'
@@ -402,6 +422,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TravelRoute: TravelRoute,
   TravelAgentsRoute: TravelAgentsRoute,
+  TravelGuideRoute: TravelGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

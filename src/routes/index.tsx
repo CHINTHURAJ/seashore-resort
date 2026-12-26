@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Hero } from "@/components/site/Hero";
 import { Configurator } from "@/components/site/Configurator";
-import { Gallery } from "@/components/site/Gallery";
+import { GalleryPreview } from "@/components/site/Gallery";
 import { Amenities } from "@/components/site/AmenitiesFooter";
 import { enquiryPackages } from "@/lib/enquiry-catalog";
 import { useResortPackages } from "@/hooks/use-resort-packages";
@@ -53,11 +53,11 @@ function Index() {
   }, []);
   const active = packages[activeIndex] ?? packages[0]!;
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-alabaster/60">
+    <div id="top" className="min-h-screen ocean-bg overflow-x-clip">
       <Hero active={active} />
       <main>
         <Overview />
-        <Gallery />
+        <GalleryPreview />
         <Reviews />
         <Faq />
         <div id="enquire">

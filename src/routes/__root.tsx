@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -24,6 +25,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
+        <title>Page Not Found | Seashore Beach Resort</title>
+        <meta name="robots" content="noindex" />
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -35,6 +38,12 @@ function NotFoundComponent() {
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
+          </Link>
+          <Link
+            to="/contact"
+            className="ml-2 inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium text-foreground"
+          >
+            Contact us
           </Link>
         </div>
       </div>
@@ -116,10 +125,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -156,17 +161,24 @@ function RootComponent() {
 
 function SiteFrame() {
   const packages = enquiryPackages(useResortPackages());
+  const pathname = useLocation({ select: (l) => l.pathname });
   useEffect(() => {
     void useResortStore.persist.rehydrate();
   }, []);
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only rounded-full bg-obsidian px-5 py-2.5 font-semibold text-alabaster focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      >
+        Skip to content
+      </a>
       <SiteNav />
-      <Outlet />
+      <div id="main">
+        <Outlet />
+      </div>
       <Footer />
-      {typeof window !== "undefined" && window.location.pathname === "/booking" ? null : (
-        <StayBag packages={packages} />
-      )}
+      {pathname === "/booking" ? null : <StayBag packages={packages} />}
     </>
   );
 }

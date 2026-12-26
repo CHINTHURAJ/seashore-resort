@@ -30,13 +30,12 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Stays load from the `resort_packages` table with `SEED_PACKAGES` in src/lib/resort-data.ts as instant fallback; keep both in sync. Why: page must never show empty/loading state.
-- Pricing logic lives only in src/lib/pricing.ts (tested in src/test/pricing.test.ts). Why: single source for drawer, message and tests.
-- Client UI state (bag, carousel, filters) is one zustand store, persisted with skipHydration and rehydrated in useEffect. Why: avoids SSR hydration mismatch.
-- Leaflet is imported only via React.lazy inside ClientOnly. Why: it touches window at import.
-- Booking inserts fall back to localStorage `seashore_booking_inquiries`; never block WhatsApp on a DB failure.
-- Shared navigation, footer, enquiry drawer and hydration live in the root SiteFrame; leaf pages render their content only. Why: consistent navigation and booking access on every page.
-- The enquiry catalog projects legacy room rows into the confirmed cottage and unpriced tour, without changing reference tariffs. Why: unconfirmed property types and prices must not be advertised as fact.
-- Unpriced enquiry items have pricePending and are excluded from numeric estimates; bookingMessage states that exclusion. Why: an unknown tariff must never appear as free.
-- Reel links are explicit source URLs in enquiry-catalog; do not infer post IDs from media slots or claim independent verification. Why: archive slots are not embeddable Instagram URLs.
-- Hero background animation is independent of the stay carousel and has pause/manual controls and reduced-motion support. Why: motion must not change a guest's selected stay.
+- Media lives in `public/` (`public/images/{resort,location,dining,brand}/`, `public/videos/`) and is referenced by root-relative paths. No `src/assets` imports or `.asset.json` pointers. Why: owner deploys the repo to Vercel unchanged.
+- No backend, database, sign-in or payments; enquiries go out through WhatsApp links. Stays come from `SEED_PACKAGES` in src/lib/resort-data.ts. Why: owner's requirement.
+- Animation uses `motion/react` only (no GSAP, ScrollTrigger, Lenis, AOS, Anime.js). Why: owner's requirement.
+- `nitro.preset: "vercel"` in vite.config.ts applies only outside Lovable; root `vercel.json` keeps the owner's SPA rewrite. Why: same repo serves Lovable preview and Vercel production.
+- Pricing logic lives only in src/lib/pricing.ts (tested in src/test/pricing.test.ts).
+- Client UI state is one zustand store, persisted with skipHydration and rehydrated in useEffect. Why: avoids hydration mismatch.
+- Shared nav, footer and enquiry drawer live in the root SiteFrame; pages render content only.
+- Frosted surfaces use the `glass` / `glass-dark` utilities in src/styles.css over the `ocean-bg` page background; don't hand-roll backdrop blur per component.
+- The home page shows a short gallery preview (`HOME_GALLERY_IDS`); the full set is on /gallery.

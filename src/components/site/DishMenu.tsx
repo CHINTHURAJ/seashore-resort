@@ -25,14 +25,14 @@ export function DishMenu() {
   const ref = useRef<HTMLDialogElement>(null);
   const src = (id: string) => `/images/dining/dish-${id}.webp`;
   return (
-    <div className="mt-6">
+    <div>
       <div className="flex gap-2">
         {[B, M].map((m) => (
           <button
             key={m}
             aria-pressed={m === meal}
             onClick={() => setMeal(m)}
-            className={`rounded-full border border-border px-5 py-3 text-sm font-semibold ${m === meal ? "bg-obsidian text-white" : "bg-white"}`}
+            className={`rounded-full border border-border px-5 py-3 text-sm font-semibold ${m === meal ? "bg-obsidian text-alabaster" : "glass"}`}
           >
             {m}
           </button>
@@ -46,7 +46,7 @@ export function DishMenu() {
               setDish(d);
               ref.current?.showModal();
             }}
-            className="lift rounded-3xl border border-border bg-white p-3 text-center"
+            className="glass lift rounded-3xl p-3 text-center"
           >
             <img
               src={src(d[0])}

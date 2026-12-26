@@ -203,6 +203,19 @@
   text-transform: uppercase;
   font-weight: 600;
 }
+@utility glass {
+  background: color-mix(in oklab, var(--card) 58%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--card) 75%, transparent);
+  box-shadow:
+    0 18px 40px -28px color-mix(in oklab, var(--obsidian) 55%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--card) 80%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--obsidian) 55%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--alabaster) 22%, transparent);
+}
 @utility ease-expo {
   transition-timing-function: var(--ease-out-expo);
 }
@@ -303,8 +316,37 @@
 }
 .ocean-bg {
   background:
-    linear-gradient(rgb(250 253 252 / 88%), rgb(250 253 252 / 88%)),
+    radial-gradient(
+      900px 560px at 105% 0%,
+      color-mix(in oklab, var(--lagoon) 26%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      800px 520px at -10% 22%,
+      color-mix(in oklab, var(--emerald) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      760px 520px at 110% 62%,
+      color-mix(in oklab, var(--amber) 16%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      720px 480px at -8% 88%,
+      color-mix(in oklab, var(--lagoon-deep) 20%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      color-mix(in oklab, var(--alabaster) 78%, transparent),
+      color-mix(in oklab, var(--alabaster) 78%, transparent)
+    ),
     url("/images/brand/seashore-body.webp") center / cover;
+  background-attachment: fixed;
+}
+@media (max-width: 767px) {
+  .ocean-bg {
+    background-attachment: scroll;
+  }
 }
 img[src$="seashore-logo.png"] {
   min-height: 3.5rem;

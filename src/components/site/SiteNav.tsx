@@ -83,7 +83,7 @@ export function SiteNav() {
   return (
     <>
       <header
-        className={`sticky top-0 z-30 border-b border-border/70 bg-card/95 text-foreground backdrop-blur transition-transform duration-300 ${navVisible ? "translate-y-0" : "-translate-y-full"}`}
+        className={`sticky top-0 z-30 glass border-x-0 border-t-0 text-foreground transition-transform duration-300 ${navVisible ? "translate-y-0" : "-translate-y-full"}`}
       >
         <nav
           aria-label="Main navigation"
