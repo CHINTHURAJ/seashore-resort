@@ -135,7 +135,7 @@ export function Footer() {
             </Link>
             <p className="text-xs tracking-[0.3em] text-muted-foreground">
               BEACH RESORT • AGATTI
-              <span className="mt-3 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
+              <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm tracking-normal">
                 {["dining", "reviews", "instagram", "privacy", "terms", "travel-agents"].map(
                   (p) => (
                     <a key={p} href={`/${p}`} className="capitalize underline">

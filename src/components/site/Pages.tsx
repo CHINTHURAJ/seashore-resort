@@ -1,3 +1,4 @@
+import { PageBanner } from "./InfoPage";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
@@ -6,7 +7,6 @@ import { ITINERARY, enquiryPackages } from "@/lib/enquiry-catalog";
 import { useResortStore } from "@/lib/resort-store";
 import { useResortPackages } from "@/hooks/use-resort-packages";
 import { StayBag } from "./StayBag";
-import { InstagramReels } from "./InstagramReels";
 import { Gallery } from "./Gallery";
 import { SocialLinks } from "./SiteNav";
 
@@ -31,7 +31,12 @@ function Page({
         {title}
       </h1>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>
-      <div className="mt-10">{children}</div>
+      <div className="mt-10">
+        {eyebrow !== "GALLERY" && (
+          <PageBanner image="agatti-beach-sunrise-boat-view-seashore-resort" />
+        )}
+        {children}
+      </div>
     </main>
   );
 }
@@ -236,6 +241,11 @@ export function ContactPage() {
           <p className="mt-4">
             Reservation Manager: {BUSINESS.manager}. Email: {BUSINESS.email}.
           </p>
+          <p className="mt-4">
+            <b>Grievance contact:</b> Nisar Rahman P,{" "}
+            <a href="tel:+918368540965">+91 83685 40965</a>, {BUSINESS.email}. Monday to Saturday, 9
+            AM to 6 PM.
+          </p>
           <Link to="/travel-agents" className="mt-4 inline-block underline">
             Travel agents
           </Link>
@@ -278,11 +288,22 @@ export function GalleryPage() {
       intro="Real photos of the property, with filters, and the resort’s Instagram reels."
     >
       <Gallery />
-      <InstagramReels />
     </Page>
   );
 }
 export const FAQ = [
+  [
+    "What water is used in the rooms and showers?",
+    "100% filtered fresh water stored in our 52-cubic underground tank. Complimentary drinking water is also included.",
+  ],
+  [
+    "What food is included?",
+    "Three meals a day: home-style breakfast such as dosa, idli, puttu and appam, then lunch and dinner. Menus rotate and fish depends on the catch.",
+  ],
+  [
+    "What is included in the package?",
+    "Deluxe Room, three daily meals, drinking water, airport transfer, glass-bottom boat, kayaking, snorkelling and permit assistance. Permit fee and scuba are extra.",
+  ],
   ["How many rooms are there?", "3 Deluxe Rooms, with 2 guests per room."],
   [
     "What are check-in and check-out times?",
@@ -299,7 +320,7 @@ export const FAQ = [
   ["What is the room price?", "Seasonal Tariff applies. Request a quote on WhatsApp."],
   [
     "What advance and refund apply?",
-    "₹2,000 advance. Full refund for cancellation 7 or more days before check-in.",
+    "₹2,000 advance. Full refund for cancellation more than 7 days before check-in.",
   ],
   [
     "Do I need a permit if I have a C-Form?",
@@ -338,7 +359,7 @@ export function PoliciesPage() {
         <Card title={"Booking and refund"}>
           <p>
             {
-              "₹2,000 advance to confirm. Full refund for cancellation 7 or more days before check-in. Other terms are confirmed in your quote."
+              "₹2,000 advance to confirm. Full refund for cancellation more than 7 days before check-in. Other terms are confirmed in your quote."
             }
           </p>
         </Card>

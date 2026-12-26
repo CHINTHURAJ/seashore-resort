@@ -41,6 +41,11 @@ export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [waVisible, setWaVisible] = useState(true);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const bag = useResortStore((s) => s.bag);
   const setDrawer = useResortStore((s) => s.setDrawer);
   useEffect(() => {
@@ -137,29 +142,49 @@ export function SiteNav() {
         {open && (
           <div
             id="site-menu"
-            className="xl:hidden absolute inset-x-2 top-full rounded-2xl border border-border bg-card p-5 shadow-xl"
+            className="xl:hidden absolute inset-x-2 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-3xl border border-border bg-card p-3 shadow-2xl"
           >
-            <div className="grid grid-cols-2 gap-3">
+            <nav aria-label="Mobile">
               {PAGE_LINKS.map((p) => (
                 <Link
                   key={p.to}
                   to={p.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl bg-secondary px-4 py-3 text-sm"
+                  activeProps={{ className: "bg-secondary font-semibold" }}
+                  className="flex min-h-12 items-center justify-between rounded-2xl px-4 text-base"
                 >
                   {p.label}
+                  <span aria-hidden>›</span>
                 </Link>
               ))}
+            </nav>
+            <div className="sticky bottom-0 mt-2 grid grid-cols-2 gap-2 border-t border-border bg-card pt-3 text-center text-sm font-semibold">
+              <a href="tel:+918368540965" className="rounded-full border border-border py-3">
+                Call
+              </a>
+              <a
+                href={`https://wa.me/${BUSINESS.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-whatsapp py-3 text-white"
+              >
+                WhatsApp
+              </a>
               <Link
                 to="/booking"
                 onClick={() => setOpen(false)}
-                className="rounded-xl bg-primary px-4 py-3 text-sm text-primary-foreground"
+                className="col-span-2 rounded-full bg-primary py-4 text-primary-foreground"
               >
-                Booking / Enquire
+                Request Quote
               </Link>
-            </div>
-            <div className="mt-4">
-              <SocialLinks />
+              <a
+                href={BUSINESS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-2 py-2 underline"
+              >
+                Instagram
+              </a>
             </div>
           </div>
         )}

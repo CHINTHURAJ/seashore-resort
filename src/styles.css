@@ -70,9 +70,9 @@
   --color-amber: var(--amber);
   --color-alabaster: var(--alabaster);
   --color-online: var(--online);
-  --font-display: "Playfair Display", serif;
-  --font-sans: "Manrope", "Noto Sans Malayalam", sans-serif;
-  --font-script: "Fraunces", serif;
+  --font-display: "Plus Jakarta Sans", "Syne", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -100,8 +100,8 @@
   --card-foreground: var(--obsidian);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--obsidian);
-  --primary: #f7943e;
-  --primary-foreground: #022236;
+  --primary: oklch(0.765 0.177 163.223);
+  --primary-foreground: oklch(0.14 0.025 230);
   --secondary: var(--lagoon);
   --secondary-foreground: oklch(0.12 0.04 265);
   --muted: oklch(0.968 0.007 247.896);
@@ -136,8 +136,8 @@
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: #f7943e;
-  --primary-foreground: #022236;
+  --primary: oklch(0.765 0.177 163.223);
+  --primary-foreground: oklch(0.14 0.025 230);
   --secondary: var(--lagoon);
   --secondary-foreground: oklch(0.12 0.04 265);
   --muted: oklch(0.279 0.041 260.031);
@@ -310,4 +310,22 @@ img[src$="seashore-logo.png"] {
   min-height: 3.5rem;
   width: auto;
   padding: 0.125rem;
+}
+
+main :where(div, section, figure, article) {
+  min-width: 0;
+}
+body:has([aria-modal="true"], #site-menu) a[aria-label^="Send a WhatsApp"] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1535px) {
+  a[aria-label^="Send a WhatsApp"] {
+    font-size: 0;
+    gap: 0;
+    padding: 1rem;
+  }
+  #top a:has(img[alt^="Deluxe Room"]) {
+    margin-right: 3.5rem;
+  }
 }

@@ -16,7 +16,7 @@ const CARDS: { title: string; sub: string; img: string; alt: string; filter: Gal
     sub: "Modern coastal interiors",
     img: IMG.acBedroom,
     alt: "AC bedroom with window view",
-    filter: "AC Bedrooms",
+    filter: "Rooms",
   },
   {
     title: "Beachside Dining",
@@ -30,7 +30,7 @@ const CARDS: { title: string; sub: string; img: string; alt: string; filter: Gal
     sub: "Modern baths & amenities",
     img: IMG.bathroom,
     alt: "Modern attached bathroom",
-    filter: "Bathrooms",
+    filter: "Bathroom",
   },
 ];
 

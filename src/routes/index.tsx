@@ -1,5 +1,4 @@
 import { Overview, Reviews, Faq } from "@/components/site/HomeSections";
-import { InstagramReels } from "@/components/site/InstagramReels";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Hero } from "@/components/site/Hero";
@@ -60,7 +59,6 @@ function Index() {
         <Overview />
         <Gallery />
         <Reviews />
-        <InstagramReels />
         <Faq />
         <div id="enquire">
           <Configurator packages={packages} />

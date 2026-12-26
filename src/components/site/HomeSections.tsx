@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { FreshWater, QuickAnswers } from "./FreshWater";
+import { DishMenu } from "./DishMenu";
 import { FAQ } from "./Pages";
 
 const L = "/images/location/";
@@ -42,11 +44,6 @@ const DAYS = [
   ],
   ["Departure", "Breakfast and airport drop.", "agatti-island-aerial-lagoon-view-lakshadweep"],
 ] as const;
-const MENU = {
-  Breakfast: "Dosa, idli, puttu, poori, idiyappam, appam, upma, bread and butter",
-  Lunch: "Steamed Rice, Fish Curry, Chicken Curry, Dal Curry, mixed vegetable curry",
-  Dinner: "Chapati, Butter Chicken, Paneer Butter Masala, Steamed Rice, Dal Curry",
-};
 const EXPERIENCES = [
   ["Agatti Lagoon", "Island experience"],
   ["Kalpitty Island", "In the package"],
@@ -98,7 +95,6 @@ const Cta = () => (
 
 export function Overview() {
   const [day, setDay] = useState(0);
-  const [meal, setMeal] = useState<keyof typeof MENU>("Breakfast");
   const [title, detail, photo] = DAYS[day] ?? DAYS[0];
   const tab = (on: boolean) =>
     `rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-obsidian text-white" : "bg-white"}`;
@@ -167,6 +163,7 @@ export function Overview() {
           Seen in photos: AC, attached bathroom, TV, kettle tray, mini-fridge, wardrobe, vanity,
           study desk, outdoor seating, lagoon-facing dining. Amenities may vary by room.
         </p>
+        <FreshWater />
       </Section>
       <Section id="package" title="3 nights / 4 days">
         <div className="rounded-3xl bg-obsidian/95 p-5 text-white">
@@ -215,25 +212,7 @@ export function Overview() {
         </div>
       </Section>
       <Section id="dining" title="Malabar Dining">
-        <div className="flex gap-2">
-          {(Object.keys(MENU) as (keyof typeof MENU)[]).map((m) => (
-            <button
-              key={m}
-              aria-pressed={m === meal}
-              onClick={() => setMeal(m)}
-              className={tab(m === meal)}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
-        <p className="mt-4">{MENU[meal]}. Menus rotate and fish depends on the catch.</p>
-        <img
-          src={BENTO[2][2]}
-          alt="Lakshadweep coastal cuisine, illustrative of the region"
-          loading="lazy"
-          className="mt-4 h-64 w-full rounded-3xl object-cover"
-        />
+        <DishMenu />
       </Section>
       <Section id="experiences" title="Experiences">
         <Cards items={EXPERIENCES} />
@@ -263,6 +242,7 @@ export function Reviews() {
 export function Faq() {
   return (
     <Section id="faq" title="Before you ask">
+      <QuickAnswers />
       {FAQ.map(([q, a]) => (
         <details key={q} className={`${card} mb-2`}>
           <summary className="cursor-pointer font-semibold">{q}</summary>

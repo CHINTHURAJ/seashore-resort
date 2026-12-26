@@ -14,7 +14,7 @@ const BLOCKS = [
     items: [
       "Send dates on WhatsApp",
       "Pay ₹2,000 advance to confirm",
-      "Full refund if cancelled 7 or more days before check-in",
+      "Full refund if cancelled more than 7 days before check-in",
       "Entry permit and C-Form are separate",
     ],
   },

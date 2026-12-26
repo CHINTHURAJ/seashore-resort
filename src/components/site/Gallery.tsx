@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Search, X, Expand } from "lucide-react";
@@ -157,7 +158,8 @@ function Lightbox({
     };
   }, [index, n, setIndex]);
   const item = index !== null ? items[index] : undefined;
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <AnimatePresence>
       {item && index !== null && (
         <motion.div
@@ -168,7 +170,7 @@ function Lightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex flex-col bg-obsidian/90 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex flex-col bg-obsidian/95 p-4 backdrop-blur-md"
           onClick={(e) => {
             if (e.target === e.currentTarget) setIndex(null);
           }}
@@ -222,6 +224,7 @@ function Lightbox({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

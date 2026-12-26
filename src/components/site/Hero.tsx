@@ -99,7 +99,7 @@ export function Hero({ active }: { active: ResortPackage }) {
             transition={{ duration: 0.8 }}
             className="max-w-4xl"
           >
-            <p className="eyebrow text-primary">ESCAPE TO THE COAST.</p>
+            <p className="eyebrow text-primary">SEASHORE BEACH RESORT · AGATTI</p>
             <h1 className="mt-5 font-display display-tight text-[clamp(2.75rem,7.5vw,6.25rem)] text-white">
               Discover
               <br />
@@ -112,19 +112,22 @@ export function Hero({ active }: { active: ResortPackage }) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/stays"
+                to="/booking"
                 className="flex items-center gap-3 rounded-full bg-primary py-2 pr-2 pl-6 text-sm font-semibold text-obsidian lift"
               >
-                Explore Stays <ArrowDot />
+                Request Quote <ArrowDot />
               </Link>
               <Link
-                to="/packages"
+                to="/stays"
                 className="rounded-full border border-white/40 px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
-                4-Day Island Tour
+                Explore Stays
               </Link>
             </div>
-            <p className="mt-6 text-sm text-white/70">Steps from the sea, miles from stress.</p>
+            <p className="mt-5 inline-block rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm text-white">
+              കടലിനോട് ചേർന്ന്, സമ്മർദ്ദങ്ങളിൽ നിന്നകലെ
+            </p>
+            <p className="mt-3 text-sm text-white/80">C-Form Approved · Permit Fee Separate</p>
           </motion.div>
           <p className="hidden max-w-[11rem] border-t border-white/30 pt-3 text-right text-xs tracking-[0.2em] text-white/80 lg:block">
             COASTAL LIVING FOR A SERENE TOMORROW
