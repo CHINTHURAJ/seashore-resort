@@ -70,9 +70,9 @@
   --color-amber: var(--amber);
   --color-alabaster: var(--alabaster);
   --color-online: var(--online);
-  --font-display: "Plus Jakarta Sans", "Syne", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-script: "Caveat", cursive;
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Manrope", "Noto Sans Malayalam", sans-serif;
+  --font-script: "Fraunces", serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -85,13 +85,13 @@
 
 :root {
   --radius: 0.75rem;
-  --obsidian: oklch(0.14 0.025 230);
-  --lagoon: oklch(0.76 0.11 195);
-  --lagoon-deep: oklch(0.48 0.09 205);
+  --obsidian: #03314b;
+  --lagoon: #00a896;
+  --lagoon-deep: #028090;
   --emerald: oklch(0.765 0.177 163.223);
   --amber: oklch(0.77 0.17 68);
   --whatsapp: oklch(0.53 0.12 143);
-  --alabaster: oklch(0.988 0.002 95);
+  --alabaster: #fafdfc;
   --online: oklch(0.53 0.12 143);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --background: var(--alabaster);
@@ -100,8 +100,8 @@
   --card-foreground: var(--obsidian);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--obsidian);
-  --primary: var(--emerald);
-  --primary-foreground: var(--obsidian);
+  --primary: #f7943e;
+  --primary-foreground: #022236;
   --secondary: var(--lagoon);
   --secondary-foreground: oklch(0.12 0.04 265);
   --muted: oklch(0.968 0.007 247.896);
@@ -136,8 +136,8 @@
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: var(--emerald);
-  --primary-foreground: var(--obsidian);
+  --primary: #f7943e;
+  --primary-foreground: #022236;
   --secondary: var(--lagoon);
   --secondary-foreground: oklch(0.12 0.04 265);
   --muted: oklch(0.279 0.041 260.031);
@@ -295,4 +295,19 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+:focus-visible {
+  outline: 2px solid #1a9e8f;
+  outline-offset: 2px;
+}
+.ocean-bg {
+  background:
+    linear-gradient(rgb(250 253 252 / 88%), rgb(250 253 252 / 88%)),
+    url("/images/brand/seashore-body.webp") center / cover;
+}
+img[src$="seashore-logo.png"] {
+  min-height: 3.5rem;
+  width: auto;
+  padding: 0.125rem;
 }

@@ -107,6 +107,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital@1&family=Manrope:wght@400..800&family=Noto+Sans+Malayalam&family=Playfair+Display:wght@500..800&display=swap",
+      },
+      {
+        rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -160,7 +164,9 @@ function SiteFrame() {
       <SiteNav />
       <Outlet />
       <Footer />
-      <StayBag packages={packages} />
+      {typeof window !== "undefined" && window.location.pathname === "/booking" ? null : (
+        <StayBag packages={packages} />
+      )}
     </>
   );
 }

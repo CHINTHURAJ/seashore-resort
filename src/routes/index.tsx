@@ -1,8 +1,8 @@
-import { StayFacts } from "@/components/site/StayFacts";
+import { Overview, Reviews, Faq } from "@/components/site/HomeSections";
+import { InstagramReels } from "@/components/site/InstagramReels";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Hero } from "@/components/site/Hero";
-import { ExploreStrip, TrustBar } from "@/components/site/ExploreTrust";
 import { Configurator } from "@/components/site/Configurator";
 import { Gallery } from "@/components/site/Gallery";
 import { Amenities } from "@/components/site/AmenitiesFooter";
@@ -57,11 +57,14 @@ function Index() {
     <div id="top" className="min-h-screen overflow-x-clip bg-alabaster/60">
       <Hero active={active} />
       <main>
-        <StayFacts />
-        <ExploreStrip />
-        <TrustBar />
-        <Configurator packages={packages} />
+        <Overview />
         <Gallery />
+        <Reviews />
+        <InstagramReels />
+        <Faq />
+        <div id="enquire">
+          <Configurator packages={packages} />
+        </div>
         <Amenities />
       </main>
     </div>

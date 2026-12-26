@@ -137,7 +137,7 @@ export function SiteNav() {
         {open && (
           <div
             id="site-menu"
-            className="absolute inset-x-2 top-full rounded-2xl border border-border bg-card p-5 shadow-xl"
+            className="xl:hidden absolute inset-x-2 top-full rounded-2xl border border-border bg-card p-5 shadow-xl"
           >
             <div className="grid grid-cols-2 gap-3">
               {PAGE_LINKS.map((p) => (

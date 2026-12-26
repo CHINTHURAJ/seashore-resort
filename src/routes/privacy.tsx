@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
       title="Privacy Policy"
       points={[
         "Enquiry details are used to prepare your WhatsApp message and to arrange your quote, permit assistance and stay.",
-        "Submitted requests are stored in an online database; if saving fails, a copy stays in this browser.",
+        "A copy of your request is kept in this browser. This website does not send it to a database.",
         "You choose whether to press send in WhatsApp.",
         "Privacy questions: beachresortseashore@gmail.com",
       ]}

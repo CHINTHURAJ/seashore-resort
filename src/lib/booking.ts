@@ -1,4 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 
 export interface InquiryRow {
@@ -14,23 +13,14 @@ export interface InquiryRow {
   message: string;
 }
 
-/** Saves to the database; falls back to this browser's storage. Never throws. */
+/** Keeps a copy in this browser only. The enquiry itself goes through WhatsApp. */
 export async function saveInquiry(row: InquiryRow): Promise<"cloud" | "local"> {
-  try {
-    const { error } = await supabase.from("booking_inquiries").insert(row);
-    if (!error) return "cloud";
-  } catch {
-    /* fall through */
-  }
   try {
     const key = "seashore_booking_inquiries";
     const prev = JSON.parse(localStorage.getItem(key) ?? "[]") as unknown[];
-    localStorage.setItem(
-      key,
-      JSON.stringify([...prev, { ...row, created_at: new Date().toISOString() }]),
-    );
+    localStorage.setItem(key, JSON.stringify([...prev, row]));
   } catch {
-    /* ignore */
+    /* storage unavailable */
   }
   return "local";
 }

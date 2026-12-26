@@ -74,7 +74,7 @@ export function StaysPage() {
       intro="A meal-included stay with 2 guests per room. Seasonal Tariff, Request Quote."
     >
       <video
-        className="mb-6 max-h-[70vh] w-full rounded-3xl bg-card"
+        className="mx-auto mb-6 aspect-[9/16] w-full max-w-sm rounded-3xl bg-card object-cover"
         src="/videos/seashore-beach-resort-agatti-ac-room-tour.mp4"
         poster="/videos/room-tour-poster.jpg"
         preload="metadata"
@@ -282,7 +282,7 @@ export function GalleryPage() {
     </Page>
   );
 }
-const FAQ = [
+export const FAQ = [
   ["How many rooms are there?", "3 Deluxe Rooms, with 2 guests per room."],
   [
     "What are check-in and check-out times?",
@@ -348,7 +348,7 @@ export function PoliciesPage() {
         <Card title={"Your enquiry information"}>
           <p>
             {
-              "Your name, phone, dates, guest count and selections are used to prepare your request. Submitted requests are stored in an online database; if saving fails, a copy stays in this browser. You still need to send the WhatsApp message."
+              "Your name, phone, dates, guest count and selections are used to prepare your request. A copy of your request is kept in this browser. This website does not send it to a database. You still need to send the WhatsApp message."
             }
           </p>
         </Card>
